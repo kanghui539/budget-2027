@@ -326,11 +326,11 @@
         <div class="goal-inputs">
           <div class="field">
             <label>연간 목표 저축액(원)</label>
-            <input type="number" id="input-annual-goal" class="inline-num" step="100000" onchange="updateGoal()" />
+            <input type="text" inputmode="decimal" data-comma="1" id="input-annual-goal" class="inline-num" step="100000" onchange="updateGoal()" />
           </div>
           <div class="field">
             <label>목표 저축률(%)</label>
-            <input type="number" id="input-goal-rate" class="inline-num" step="1" min="0" max="100" onchange="updateGoal()" />
+            <input type="text" inputmode="decimal" data-comma="1" id="input-goal-rate" class="inline-num" step="1" min="0" max="100" onchange="updateGoal()" />
           </div>
         </div>
       </div>
@@ -444,7 +444,7 @@
         </div>
         <div class="field">
           <label>금액(원)</label>
-          <input type="number" id="tx-amount" placeholder="0" min="0" />
+          <input type="text" inputmode="decimal" data-comma="1" id="tx-amount" placeholder="0" min="0" />
         </div>
         <button class="btn btn-primary" onclick="addTransaction()">추가</button>
       </div>
@@ -557,15 +557,15 @@
         <div class="field"><label>종목명</label><input type="text" id="inv-name" placeholder="예: 삼성전자, TIGER 미국S&P500"></div>
         <div class="field"><label>티커(선택)</label><input type="text" id="inv-ticker" placeholder="005930 / AAPL"></div>
         <div class="field"><label>구분</label><select id="inv-side"><option value="매수">매수</option><option value="매도">매도</option></select></div>
-        <div class="field"><label>수량(주)</label><input type="number" id="inv-qty" min="0" step="any" placeholder="0"></div>
-        <div class="field"><label>통화</label><select id="inv-currency" onchange="toggleFx()"><option value="KRW">원화 (국내)</option><option value="USD">달러 (미국)</option></select></div><div class="field"><label>단가</label><input type="number" id="inv-price" min="0" step="any" placeholder="0"></div><div class="field" id="inv-fx-wrap" style="display:none;"><label>환전 환율 (원/$)</label><input type="number" id="inv-fx" min="0" step="any" placeholder="예: 1380"></div>
-        <div class="field"><label>수수료·세금</label><input type="number" id="inv-fee" min="0" placeholder="0"></div>
+        <div class="field"><label>수량(주)</label><input type="text" inputmode="decimal" data-comma="1" id="inv-qty" min="0" step="any" placeholder="0"></div>
+        <div class="field"><label>통화</label><select id="inv-currency" onchange="toggleFx()"><option value="KRW">원화 (국내)</option><option value="USD">달러 (미국)</option></select></div><div class="field"><label>단가</label><input type="text" inputmode="decimal" data-comma="1" id="inv-price" min="0" step="any" placeholder="0"></div><div class="field" id="inv-fx-wrap" style="display:none;"><label>환전 환율 (원/$)</label><input type="text" inputmode="decimal" data-comma="1" id="inv-fx" min="0" step="any" placeholder="예: 1380"></div>
+        <div class="field"><label>수수료·세금</label><input type="text" inputmode="decimal" data-comma="1" id="inv-fee" min="0" placeholder="0"></div>
         <div class="field"><label>전략</label><select id="inv-strategy"><option>장기</option><option>단기</option></select></div>
         <button class="btn" style="background:linear-gradient(135deg,#f59e0b,#10b981);color:#fff;" onclick="addInvestTrade()">기록 추가</button>
       </div>
       <div style="margin-top:10px;"><input type="text" id="inv-memo" placeholder="메모 (선택) 예: 월급날 적립, 목표가 도달 일부 익절"></div>
     </div>
-    <div class="card" style="padding:14px 22px;"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;"><div style="font-weight:700;">💱 현재 환율 <span id="fx-now" style="color:var(--primary);">-</span> <span id="fx-time" style="font-size:12px;color:var(--muted);font-weight:500;"></span><div id="inv-status" style="font-size:12px;color:var(--muted);font-weight:500;margin-top:4px;">시세 조회 상태: 대기 중</div></div><div style="display:flex;gap:8px;align-items:center;"><input type="text" id="api-key" placeholder="Twelve Data API 키" style="width:190px;padding:7px 10px;"><button class="btn btn-soft btn-sm" onclick="saveApiKey()">키 저장</button><input type="number" id="fx-manual" placeholder="환율 직접 입력" style="width:140px;padding:7px 10px;"><button class="btn btn-soft btn-sm" onclick="setManualFx()">적용</button><button class="btn btn-soft btn-sm" onclick="fetchPrices()">시세·환율 새로고침</button></div></div></div>
+    <div class="card" style="padding:14px 22px;"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;"><div style="font-weight:700;">💱 현재 환율 <span id="fx-now" style="color:var(--primary);">-</span> <span id="fx-time" style="font-size:12px;color:var(--muted);font-weight:500;"></span><div id="inv-status" style="font-size:12px;color:var(--muted);font-weight:500;margin-top:4px;">시세 조회 상태: 대기 중</div></div><div style="display:flex;gap:8px;align-items:center;"><input type="text" id="api-key" placeholder="Twelve Data API 키" style="width:190px;padding:7px 10px;"><button class="btn btn-soft btn-sm" onclick="saveApiKey()">키 저장</button><input type="text" inputmode="decimal" data-comma="1" id="fx-manual" placeholder="환율 직접 입력" style="width:140px;padding:7px 10px;"><button class="btn btn-soft btn-sm" onclick="setManualFx()">적용</button><button class="btn btn-soft btn-sm" onclick="fetchPrices()">시세·환율 새로고침</button></div></div></div>
     <div class="card">
       <div class="card-title"><span>보유 현황 · 평단 · 수익률</span>
       <select id="inv-filter" style="width:auto;padding:5px 10px;font-size:12.5px;" onchange="renderInvest()"><option value="ALL">전체 계좌</option><option>내 계좌</option><option>와이프 계좌</option><option value="LONG">장기만</option></select></div>
@@ -678,8 +678,8 @@ function syncSubCategories() {
 }
 
 function updateGoal() {
-  state.annualGoal = Number(document.getElementById("input-annual-goal").value) || 0;
-  state.goalRate = Number(document.getElementById("input-goal-rate").value) || 0;
+  state.annualGoal = Number(String(document.getElementById("input-annual-goal").value).replace(/,/g,'')) || 0;
+  state.goalRate = Number(String(document.getElementById("input-goal-rate").value).replace(/,/g,'')) || 0;
   saveState();
   renderDashboard();
 }
@@ -689,7 +689,7 @@ function addTransaction() {
   const type = document.getElementById("tx-type").value;
   const cat = document.getElementById("tx-cat").value;
   const memo = document.getElementById("tx-memo").value.trim();
-  const amount = Number(document.getElementById("tx-amount").value);
+  const amount = Number(String(document.getElementById("tx-amount").value).replace(/,/g,''));
   if (!date || !amount || amount <= 0) {
     alert("날짜와 0보다 큰 금액을 입력해 주세요.");
     return;
@@ -731,7 +731,7 @@ function getMonthStats(m) {
 }
 
 function renderDashboard() {
-  document.getElementById("input-annual-goal").value = state.annualGoal;
+  document.getElementById("input-annual-goal").value = Number(state.annualGoal).toLocaleString();
   document.getElementById("input-goal-rate").value = state.goalRate;
 
   let totInc = 0, totSav = 0, totFix = 0, totVar = 0, totIrr = 0;
@@ -891,7 +891,7 @@ function renderMonthly() {
     return `
       <div class="budget-row">
         <div style="font-weight:600;">${esc(cat)}</div>
-        <input type="number" class="inline-num" value="${bdg}" step="10000" onchange="updateVarBudget('${esc(cat)}', this.value)" />
+        <input type="text" inputmode="decimal" data-comma="1" class="inline-num" value="${Number(bdg).toLocaleString()}" step="10000" onchange="updateVarBudget('${esc(cat)}', this.value)" />
         <div>
           <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);">
             <span>사용 ${fmt(act)}</span>
@@ -938,7 +938,7 @@ function selectMonth(m) {
 }
 
 function updateVarBudget(cat, val) {
-  state.varBudgets[cat] = Number(val) || 0;
+  state.varBudgets[cat] = Number(String(val).replace(/,/g,'')) || 0;
   saveState();
   renderMonthly();
 }
@@ -955,7 +955,7 @@ function renderAnnual() {
     return `
       <tr>
         <td style="font-weight:700;">${esc(cat)}</td>
-        <td><input type="number" class="inline-num" style="width:130px;" value="${bdg}" step="50000" onchange="updateAnnualBudget('${esc(cat)}', this.value)" /></td>
+        <td><input type="text" inputmode="decimal" data-comma="1" class="inline-num" style="width:130px;" value="${Number(bdg).toLocaleString()}" step="50000" onchange="updateAnnualBudget('${esc(cat)}', this.value)" /></td>
         <td>${fmt(bdg / 12)}</td>
         <td style="font-weight:600;">${fmt(used)}</td>
         <td style="font-weight:700;color:${rem < 0 ? 'var(--rose)' : 'var(--mint)'};">${fmt(rem)}</td>
@@ -982,7 +982,7 @@ function renderAnnual() {
 }
 
 function updateAnnualBudget(cat, val) {
-  state.annualBudgets[cat] = Number(val) || 0;
+  state.annualBudgets[cat] = Number(String(val).replace(/,/g,'')) || 0;
   saveState();
   renderAnnual();
 }
@@ -1173,21 +1173,21 @@ function computeHoldings(){
 function addInvestTrade(){
   const date=document.getElementById('inv-date').value||new Date().toISOString().slice(0,10);
   const name=document.getElementById('inv-name').value.trim();
-  const qty=Number(document.getElementById('inv-qty').value),price=Number(document.getElementById('inv-price').value);
+  const qty=Number(String(document.getElementById('inv-qty').value).replace(/,/g,'')),price=Number(String(document.getElementById('inv-price').value).replace(/,/g,''));
   const currency=document.getElementById('inv-currency').value;
-  const fx=currency==='USD'?Number(document.getElementById('inv-fx').value):1;
+  const fx=currency==='USD'?Number(String(document.getElementById('inv-fx').value).replace(/,/g,'')):1;
   if(!name||qty<=0||price<=0){alert('종목명, 수량, 단가를 입력해 주세요.');return;}
   if(currency==='USD'&&fx<=0){alert('환전한 환율(원/$)을 입력해 주세요.');return;}
   const side=document.getElementById('inv-side').value,account=document.getElementById('inv-account').value;
   if(side==='매도'){const h=computeHoldings().find(x=>x.account===account&&x.name===name);if(!h||h.qty<qty){alert('보유수량보다 많이 매도할 수 없어요. 현재 보유: '+(h?h.qty:0)+'주');return;}}
   state.investTrades=state.investTrades||[];
-  state.investTrades.push({id:Date.now()+Math.random(),date,account,name,ticker:document.getElementById('inv-ticker').value.trim(),side,qty,price,currency,fx,fee:Number(document.getElementById('inv-fee').value)||0,strategy:document.getElementById('inv-strategy').value,memo:document.getElementById('inv-memo').value.trim()});
+  state.investTrades.push({id:Date.now()+Math.random(),date,account,name,ticker:document.getElementById('inv-ticker').value.trim(),side,qty,price,currency,fx,fee:Number(String(document.getElementById('inv-fee').value).replace(/,/g,''))||0,strategy:document.getElementById('inv-strategy').value,memo:document.getElementById('inv-memo').value.trim()});
   ['inv-name','inv-ticker','inv-qty','inv-price','inv-fee','inv-memo'].forEach(id=>document.getElementById(id).value='');
   saveState();renderInvest();
 }
 function deleteInvestTrade(id){if(!confirm('이 매매 기록을 삭제할까요? 평단과 손익이 다시 계산됩니다.'))return;state.investTrades=state.investTrades.filter(t=>t.id!==id);saveState();renderInvest();}
-function setInvestPrice(key,val){state.investPrices=state.investPrices||{};state.investPrices[key]=Number(val)||0;saveState();renderInvest();}
-function setManualFx(){const v=Number(document.getElementById('fx-manual').value);if(v>0){state.investFx=v;state.investFxTime='직접 입력';saveState();renderInvest();}}
+function setInvestPrice(key,val){state.investPrices=state.investPrices||{};state.investPrices[key]=Number(String(val).replace(/,/g,''))||0;saveState();renderInvest();}
+function setManualFx(){const v=Number(String(document.getElementById('fx-manual').value).replace(/,/g,''));if(v>0){state.investFx=v;state.investFxTime='직접 입력';saveState();renderInvest();}}
 
 function saveApiKey(){state.twelvedataKey=document.getElementById('api-key').value.trim();saveState();alert(state.twelvedataKey?'API 키 저장했어요. 시세를 다시 조회합니다.':'API 키를 지웠어요.');invFetching=false;fetchPrices();}
 async function tdPrice(symbol){
@@ -1244,7 +1244,7 @@ function renderInvest(){
     const totR=h.cost>0&&cur>0?pl/h.cost*100:0;
     const accTag=h.account==='와이프 계좌'?'tag-wife':'tag-mine';
     const col=v=>v>=0?'var(--rose)':'var(--sky)';
-    return `<tr style="${h.qty===0?'opacity:.55':''}"><td style="font-weight:700;">${esc(h.name)}${h.ticker?` <span style="color:var(--muted);font-size:11px;">${esc(h.ticker)}</span>`:''}${h.qty===0?' <span class="tag">전량매도</span>':''}</td><td><span class="tag ${accTag}">${esc(h.account)}</span></td><td>${h.strategy==='장기'?'<span class="tag tag-long">🌱 장기</span>':'단기'}</td><td>${h.qty.toLocaleString()}</td><td>${money(avgNat,h.currency)}</td><td>${h.currency==='USD'&&avgFx?avgFx.toLocaleString('ko-KR',{maximumFractionDigits:1})+'원':'-'}</td><td><input type="number" step="any" class="inline-num" style="width:110px;" value="${cur||''}" placeholder="${h.currency==='USD'?'현재가 $':'현재가'}" onchange="setInvestPrice('${esc(h.key)}',this.value)"></td><td style="font-weight:700;">${fmt(val)}</td><td style="color:${col(stockR)};">${cur?pct(stockR):'-'}</td><td style="color:${col(fxR)};">${h.currency==='USD'&&cur?pct(fxR):'-'}</td><td style="font-weight:800;color:${col(totR)};">${cur?pct(totR):'-'}</td><td style="font-weight:700;color:${col(pl)};">${pl>=0?'+':''}${fmt(pl)}</td><td style="color:${col(h.realized)};">${h.realized>=0?'+':''}${fmt(h.realized)}</td></tr>`;
+    return `<tr style="${h.qty===0?'opacity:.55':''}"><td style="font-weight:700;">${esc(h.name)}${h.ticker?` <span style="color:var(--muted);font-size:11px;">${esc(h.ticker)}</span>`:''}${h.qty===0?' <span class="tag">전량매도</span>':''}</td><td><span class="tag ${accTag}">${esc(h.account)}</span></td><td>${h.strategy==='장기'?'<span class="tag tag-long">🌱 장기</span>':'단기'}</td><td>${h.qty.toLocaleString()}</td><td>${money(avgNat,h.currency)}</td><td>${h.currency==='USD'&&avgFx?avgFx.toLocaleString('ko-KR',{maximumFractionDigits:1})+'원':'-'}</td><td><input type="text" inputmode="decimal" data-comma="1" step="any" class="inline-num" style="width:110px;" value="${cur||''}" placeholder="${h.currency==='USD'?'현재가 $':'현재가'}" onchange="setInvestPrice('${esc(h.key)}',this.value)"></td><td style="font-weight:700;">${fmt(val)}</td><td style="color:${col(stockR)};">${cur?pct(stockR):'-'}</td><td style="color:${col(fxR)};">${h.currency==='USD'&&cur?pct(fxR):'-'}</td><td style="font-weight:800;color:${col(totR)};">${cur?pct(totR):'-'}</td><td style="font-weight:700;color:${col(pl)};">${pl>=0?'+':''}${fmt(pl)}</td><td style="color:${col(h.realized)};">${h.realized>=0?'+':''}${fmt(h.realized)}</td></tr>`;
   }).join(''):'<tr><td colspan="13" class="empty-state">아직 매매 기록이 없어요. 위에서 첫 매수를 기록해 보세요.</td></tr>';
   const trades=[...(state.investTrades||[])].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
   document.getElementById('inv-trade-tbody').innerHTML=trades.length?trades.map(t=>{const cur=t.currency||'KRW';return `<tr><td style="white-space:nowrap;color:var(--muted);">${t.date}</td><td style="font-weight:700;">${esc(t.name)}${t.ticker?` <span style="color:var(--muted);font-size:11px;">${esc(t.ticker)}</span>`:''}</td><td>${esc(t.account)}</td><td><span class="tag ${t.side==='매수'?'tag-buy':'tag-sell'}">${t.side}</span></td><td>${t.qty.toLocaleString()}주</td><td>${money(t.price,cur)}${cur==='USD'&&t.fx?`<div style="font-size:11px;color:var(--muted);">환율 ${Number(t.fx).toLocaleString()}원</div>`:''}</td><td style="font-weight:700;">${fmt(t.qty*t.price*(cur==='USD'?(t.fx||0):1))}</td><td style="text-align:left;color:var(--muted);">${t.strategy==='장기'?'🌱 장기':'단기'}${t.memo?' · '+esc(t.memo):''}</td><td><button class="btn btn-danger btn-sm" onclick="deleteInvestTrade(${t.id})">삭제</button></td></tr>`;}).join(''):'<tr><td colspan="9" class="empty-state">매매 이력이 없습니다.</td></tr>';
@@ -1274,6 +1274,11 @@ async function fetchPrices(){
 function startInvestAuto(){if(invTimer)clearInterval(invTimer);fetchPrices();invTimer=setInterval(fetchPrices,3600000);}
 
 renderAll();startInvestAuto();
+</script>
+<script>
+function fmtCommaInput(el){var v=el.value.replace(/[^0-9.]/g,'');var parts=v.split('.');parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');el.value=parts.join('.');}
+document.addEventListener('input',function(e){if(e.target&&e.target.dataset&&e.target.dataset.comma)fmtCommaInput(e.target);});
+document.addEventListener('focusin',function(e){if(e.target&&e.target.dataset&&e.target.dataset.comma&&e.target.value)fmtCommaInput(e.target);});
 </script>
 </body>
 </html>
