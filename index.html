@@ -891,7 +891,7 @@ function renderMonthly() {
     return `
       <div class="budget-row">
         <div style="font-weight:600;">${esc(cat)}</div>
-        <input type="text" inputmode="decimal" data-comma="1" class="inline-num" value="${Number(bdg).toLocaleString()}" step="10000" onchange="updateVarBudget('${esc(cat)}', this.value)" />
+        <input type="text" inputmode="decimal" data-comma="1" class="inline-num" value="${Number(bdg).toLocaleString()}" step="10000" oninput="updateVarBudgetLive(this,'${esc(cat)}')" />
         <div>
           <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);">
             <span>사용 ${fmt(act)}</span>
@@ -955,7 +955,7 @@ function renderAnnual() {
     return `
       <tr>
         <td style="font-weight:700;">${esc(cat)}</td>
-        <td><input type="text" inputmode="decimal" data-comma="1" class="inline-num" style="width:130px;" value="${Number(bdg).toLocaleString()}" step="50000" onchange="updateAnnualBudget('${esc(cat)}', this.value)" /></td>
+        <td><input type="text" inputmode="decimal" data-comma="1" class="inline-num" style="width:130px;" value="${Number(bdg).toLocaleString()}" step="50000" oninput="updateAnnualBudgetLive(this,'${esc(cat)}')" /></td>
         <td>${fmt(bdg / 12)}</td>
         <td style="font-weight:600;">${fmt(used)}</td>
         <td style="font-weight:700;color:${rem < 0 ? 'var(--rose)' : 'var(--mint)'};">${fmt(rem)}</td>
@@ -981,6 +981,9 @@ function renderAnnual() {
   `;
 }
 
+
+function updateAnnualBudgetLive(el,cat){var v=Number(String(el.value).replace(/,/g,''))||0;state.annualBudgets[cat]=v;saveState();var tr=el.closest('tr');if(tr){var used=state.transactions.filter(function(t){return t.type==="비정기지출"&&t.cat===cat;}).reduce(function(a,b){return a+b.amount;},0);var cells=tr.querySelectorAll('td');if(cells[2])cells[2].textContent=fmt(v/12);if(cells[4]){cells[4].textContent=fmt(v-used);cells[4].style.color=(v-used)<0?'var(--rose)':'var(--mint)';}}}
+function updateVarBudgetLive(el,cat){state.varBudgets[cat]=Number(String(el.value).replace(/,/g,''))||0;saveState();}
 function updateAnnualBudget(cat, val) {
   state.annualBudgets[cat] = Number(String(val).replace(/,/g,'')) || 0;
   saveState();
