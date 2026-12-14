@@ -284,6 +284,10 @@
     .card-title { font-size: 15px; }
     .kpi-label { font-size: 11px; }
     .brand-badge { font-size: 10px; }
+    #api-key, #fx-manual { width: auto !important; flex: 1 1 130px; min-width: 0; }
+    .card div[style*="display:flex"] { flex-wrap: wrap; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 6px; white-space: nowrap; }
   }
 </style>
 </head>
@@ -591,27 +595,27 @@ function defaultCategories() {
 
 function defaultState() {
   return {
-    annualGoal: 32400000,
-    goalRate: 45,
+    annualGoal: 0,
+    goalRate: 0,
     categories: defaultCategories(),
     varBudgets: {
-      "식재료·장보기": 300000,
-      "외식·카페": 200000,
-      "생필품": 100000,
-      "교통·주유": 150000,
-      "쇼핑·의류": 100000,
-      "문화·여가": 100000,
-      "기타 변동": 50000
+      "식재료·장보기": 0,
+      "외식·카페": 0,
+      "생필품": 0,
+      "교통·주유": 0,
+      "쇼핑·의류": 0,
+      "문화·여가": 0,
+      "기타 변동": 0
     },
     annualBudgets: {
-      "여행·휴가": 2400000,
-      "경조사": 1000000,
-      "명절·선물": 600000,
-      "자동차세·보험": 800000,
-      "자동차 정비": 300000,
-      "가전·가구": 300000,
-      "건강검진·병원": 300000,
-      "기타 예비비": 300000
+      "여행·휴가": 0,
+      "경조사": 0,
+      "명절·선물": 0,
+      "자동차세·보험": 0,
+      "자동차 정비": 0,
+      "가전·가구": 0,
+      "건강검진·병원": 0,
+      "기타 예비비": 0
     },
     transactions: [],
     investTrades: [],
